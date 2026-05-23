@@ -1,0 +1,422 @@
+/* ════════════════════════════════════════════════════════════
+   events.css — Book Haven Bookstore
+   Styles specific to: events.html
+   Sections: page hero · upcoming events · community grid ·
+             collaborations · testimonials · registration form ·
+             recurring programmes
+   ════════════════════════════════════════════════════════════ */
+
+
+/* ── EVENTS PAGE HERO ─────────────────────────────────────── */
+#events-hero {
+  background-color : var(--color-primary);
+  text-align       : center;
+}
+
+#events-hero h2 {
+  font-family   : var(--font-display);
+  font-size     : var(--fs-display);
+  color         : var(--color-text-light);
+  margin-bottom : var(--space-md);
+}
+
+#events-hero .page-intro {
+  color     : rgba(255,255,255,0.85);
+  margin    : 0 auto;
+  max-width : 60ch;
+}
+
+
+/* ── UPCOMING EVENTS ──────────────────────────────────────── */
+#upcoming-events {
+  background-color : var(--color-bg);
+}
+
+.events-list {
+  display        : flex;
+  flex-direction : column;
+  gap            : var(--space-lg);
+}
+
+.event-card {
+  display          : flex;
+  flex-direction   : column;
+  gap              : var(--space-md);
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-lg);
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+}
+
+.event-card:hover {
+  transform  : translateY(-4px);
+  box-shadow : 0 8px 24px var(--color-shadow);
+}
+
+/* Date badge */
+.event-date {
+  display          : flex;
+  flex-direction   : column;
+  align-items      : center;
+  justify-content  : center;
+  width            : 68px;
+  height           : 68px;
+  flex-shrink      : 0;
+  background-color : var(--color-primary);
+  border-radius    : var(--radius-md);
+  color            : var(--color-text-light);
+  text-align       : center;
+}
+
+.event-month {
+  font-family    : var(--font-body);
+  font-size      : var(--fs-caption);
+  font-weight    : 700;
+  text-transform : uppercase;
+  letter-spacing : 0.08em;
+  color          : var(--color-gold);
+  line-height    : 1;
+}
+
+.event-day {
+  font-family : var(--font-display);
+  font-size   : 26px;
+  font-weight : 700;
+  line-height : 1.1;
+  color       : var(--color-text-light);
+}
+
+.event-details {
+  flex : 1;
+}
+
+.event-details h3 {
+  font-size     : var(--fs-title);
+  color         : var(--color-primary);
+  margin-bottom : var(--space-sm);
+}
+
+.event-meta {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  font-weight   : 700;
+  color         : var(--color-accent);
+  margin-bottom : var(--space-xs);
+}
+
+.event-location {
+  font-family   : var(--font-caption);
+  font-size     : var(--fs-caption);
+  color         : var(--color-text);
+  opacity       : 0.7;
+  margin-bottom : var(--space-md);
+}
+
+.event-description {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  line-height   : 1.7;
+  margin-bottom : var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .event-card {
+    flex-direction : row;
+    align-items    : flex-start;
+  }
+}
+
+
+/* ── COMMUNITY INVOLVEMENT ────────────────────────────────── */
+#community {
+  background-color : var(--color-bg-section);
+}
+
+#community > p {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  margin-bottom : var(--space-xl);
+  max-width     : 65ch;
+}
+
+.community-grid {
+  display               : grid;
+  grid-template-columns : 1fr;
+  gap                   : var(--space-lg);
+}
+
+.community-item {
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  overflow         : hidden;
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+}
+
+.community-item:hover {
+  transform  : translateY(-4px);
+  box-shadow : 0 8px 24px var(--color-shadow);
+}
+
+.community-item img {
+  width      : 100%;
+  height     : 180px;
+  object-fit : cover;
+}
+
+.community-item h3 {
+  font-size   : var(--fs-subtitle);
+  color       : var(--color-primary);
+  padding     : var(--space-md) var(--space-md) var(--space-xs);
+  margin      : 0;
+}
+
+.community-item p {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  padding     : 0 var(--space-md) var(--space-md);
+  margin      : 0;
+  line-height : 1.6;
+}
+
+@media (min-width: 600px) {
+  .community-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .community-grid {
+    grid-template-columns : repeat(4, 1fr);
+  }
+}
+
+
+/* ── COLLABORATIONS ───────────────────────────────────────── */
+#collaborations {
+  background-color : var(--color-bg);
+}
+
+#collaborations > p {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  margin-bottom : var(--space-xl);
+  max-width     : 65ch;
+}
+
+.collab-list {
+  display               : grid;
+  grid-template-columns : 1fr;
+  gap                   : var(--space-md);
+}
+
+.collab-item {
+  background-color : var(--color-card-bg);
+  border-left      : 5px solid var(--color-gold);
+  border-radius    : 0 var(--radius-md) var(--radius-md) 0;
+  padding          : var(--space-md) var(--space-lg);
+  box-shadow       : 0 2px 6px var(--color-shadow);
+  transition       : border-color var(--transition), transform var(--transition);
+}
+
+.collab-item:hover {
+  border-color : var(--color-accent);
+  transform    : translateX(4px);
+}
+
+.collab-item h3 {
+  font-size     : var(--fs-subtitle);
+  color         : var(--color-primary);
+  margin-bottom : var(--space-xs);
+}
+
+.collab-item p {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  line-height : 1.65;
+  margin      : 0;
+}
+
+@media (min-width: 768px) {
+  .collab-list {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+
+/* ── TESTIMONIALS ─────────────────────────────────────────── */
+#testimonials {
+  background-color : var(--color-primary);
+}
+
+#testimonials h2 {
+  color         : var(--color-text-light);
+  text-align    : center;
+  margin-bottom : var(--space-xl);
+}
+
+.testimonials-grid {
+  display               : grid;
+  grid-template-columns : 1fr;
+  gap                   : var(--space-lg);
+}
+
+.testimonial-card {
+  background-color : rgba(255,255,255,0.08);
+  border           : 1px solid rgba(199,182,94,0.35);
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-lg);
+  transition       : background-color var(--transition);
+}
+
+.testimonial-card:hover {
+  background-color : rgba(255,255,255,0.14);
+}
+
+.testimonial-card figure {
+  margin : 0;
+}
+
+.testimonial-card blockquote {
+  border-left : 4px solid var(--color-gold);
+  padding-left: var(--space-md);
+  margin      : 0 0 var(--space-md);
+}
+
+.testimonial-card blockquote p {
+  font-family : var(--font-title);
+  font-style  : italic;
+  font-size   : var(--fs-body-large);
+  color       : rgba(255,255,255,0.9);
+  line-height : 1.65;
+  margin      : 0;
+  max-width   : none;
+}
+
+.testimonial-card figcaption {
+  display        : flex;
+  flex-direction : column;
+  gap            : 2px;
+  padding-left   : var(--space-md);
+}
+
+.testimonial-card figcaption strong {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body-strong);
+  font-weight : 700;
+  color       : var(--color-gold);
+}
+
+.testimonial-since {
+  font-family : var(--font-caption);
+  font-size   : var(--fs-caption);
+  color       : rgba(255,255,255,0.6);
+}
+
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+
+/* ── EVENT REGISTRATION FORM ──────────────────────────────── */
+#register-form {
+  background-color : var(--color-bg-section);
+}
+
+#register-form > p {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  margin-bottom : var(--space-xl);
+  max-width     : 60ch;
+}
+
+#event-register-form {
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-xl);
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  max-width        : 560px;
+}
+
+@media (min-width: 768px) {
+  .event-form-2col {
+    display               : grid;
+    grid-template-columns : 1fr 1fr;
+    gap                   : var(--space-md);
+  }
+
+  .event-form-2col .form-group {
+    margin-bottom : 0;
+  }
+}
+
+
+/* ── RECURRING PROGRAMMES ─────────────────────────────────── */
+#programmes {
+  background-color : var(--color-bg);
+}
+
+#programmes > p {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  margin-bottom : var(--space-xl);
+  max-width     : 65ch;
+}
+
+.programme-list {
+  display               : grid;
+  grid-template-columns : 1fr;
+  gap                   : var(--space-lg);
+}
+
+.programme-item {
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-lg);
+  box-shadow       : 0 2px 6px var(--color-shadow);
+  border-top       : 4px solid var(--color-gold);
+}
+
+.programme-item h3 {
+  font-size     : var(--fs-subtitle);
+  color         : var(--color-primary);
+  margin-bottom : var(--space-xs);
+}
+
+.programme-schedule {
+  font-family   : var(--font-caption);
+  font-size     : var(--fs-caption);
+  font-weight   : 700;
+  color         : var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom : var(--space-sm);
+}
+
+.programme-item > p:last-child {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  line-height : 1.65;
+  margin      : 0;
+}
+
+@media (min-width: 600px) {
+  .programme-list {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}

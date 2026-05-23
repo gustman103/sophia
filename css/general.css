@@ -1,0 +1,863 @@
+/* ════════════════════════════════════════════════════════════
+   general.css — Book Haven Bookstore
+   PURPOSE : Shared foundation loaded on EVERY page.
+             Contains design tokens, reset, typography,
+             layout helpers, buttons, header, footer, forms.
+   APPROACH: Mobile-first — base styles target small screens,
+             media queries progressively enhance for larger.
+   BREAKPOINTS:
+     tablet  : min-width 768px
+     desktop : min-width 1024px
+   ════════════════════════════════════════════════════════════ */
+
+
+/* ── 1. DESIGN TOKENS (:root) ─────────────────────────────────
+   :root targets the top-level <html> element so every child
+   element on the page can read these custom properties with
+   var(--name). Changing a value here updates it everywhere.
+   ─────────────────────────────────────────────────────────── */
+:root {
+
+  /* ── COLOR PALETTE 1 (client-selected) ── */
+  --color-primary    : #2E4057; /* Inkwell Blue  — header, buttons, headings   */
+  --color-accent     : #EE583F; /* Intensity Indigo — CTAs, badges, prices     */
+  --color-soft       : #F7B3CC; /* Dusty Rose    — product tag backgrounds     */
+  --color-gold       : #C7B65E; /* Aged Gold     — borders, footer accents     */
+  --color-bg         : #FFF7EE; /* Parchment White — main page background      */
+
+  /* ── FONT COLOR 2 (client-selected) ── */
+  --color-text       : #131C26; /* Bookish Black — all body copy               */
+
+  /* ── DERIVED UTILITY COLORS ── */
+  --color-text-light : #ffffff;             /* White text used on dark backgrounds      */
+  --color-border     : #C7B65E;             /* Reuses Aged Gold for all borders         */
+  --color-bg-section : #f5ede3;             /* Slightly darker parchment for alternating sections */
+  --color-card-bg    : #ffffff;             /* Pure white card surfaces                 */
+  --color-shadow     : rgba(46,64,87,0.12); /* Inkwell Blue at 12% opacity for shadows  */
+
+  /* ── TYPOGRAPHY OPTION 3 (client-selected) ── */
+  --font-display     : 'Courier New', Courier, monospace; /* Display/hero headlines — typewriter feel  */
+  --font-title       : Georgia, 'Times New Roman', serif; /* Section titles — classic literary serif   */
+  --font-body        : Arial, Helvetica, sans-serif;      /* Body copy — clean, web-safe sans-serif    */
+  --font-body-large  : 'Comic Sans MS', 'Chalkboard SE', cursive; /* Large descriptive text — friendly tone */
+  --font-caption     : Calibri, 'Gill Sans', sans-serif;  /* Small captions, badges, labels            */
+
+  /* ── FONT SIZES ──
+     clamp(min, preferred, max) makes sizes fluid:
+     they grow with viewport width between the min and max.   */
+  --fs-display       : clamp(28px, 5vw, 40px);   /* Hero display text — 28px mobile → 40px desktop */
+  --fs-title-large   : clamp(22px, 3.5vw, 30px); /* h2 section headings                            */
+  --fs-title         : clamp(18px, 2.5vw, 25px); /* h3 card/sub headings                           */
+  --fs-subtitle      : 15px;                      /* Navigation links, form labels, badges          */
+  --fs-body-large    : clamp(16px, 2vw, 20px);   /* Hero paragraph text                            */
+  --fs-body-strong   : 16px;                      /* Bold body text, button labels                  */
+  --fs-body          : 16px;                      /* Standard paragraph text                        */
+  --fs-caption       : 11px;                      /* Fine print, captions, timestamps               */
+
+  /* ── SPACING SCALE ──
+     A consistent 8-point scale keeps all gaps and padding
+     harmonious throughout the design.                        */
+  --space-xs  :  4px;  /* Tiny gap — between icon and text           */
+  --space-sm  :  8px;  /* Small gap — between list items             */
+  --space-md  : 16px;  /* Medium — standard padding inside cards     */
+  --space-lg  : 24px;  /* Large — padding inside sections            */
+  --space-xl  : 40px;  /* Extra large — section vertical padding     */
+  --space-2xl : 64px;  /* Double extra large — footer top margin     */
+
+  /* ── LAYOUT ── */
+  --max-width  : 1200px; /* Maximum content width — keeps lines readable on wide monitors */
+  --radius-sm  :   4px;  /* Small corner rounding — focus rings, small badges            */
+  --radius-md  :   8px;  /* Medium rounding — buttons, inputs                            */
+  --radius-lg  :  16px;  /* Large rounding — cards, modals, images                       */
+
+  /* ── TRANSITIONS ── */
+  --transition : 0.2s ease; /* Standard duration + easing for all hover/focus animations */
+}
+
+
+/* ── 2. RESET & BASE ──────────────────────────────────────────
+   Removes browser default margins, paddings, and sizing
+   quirks so all elements start from a predictable baseline.
+   ─────────────────────────────────────────────────────────── */
+
+/* Applies border-box sizing to EVERY element and pseudo-element.
+   border-box means padding and border are included in width/height
+   calculations — prevents layout overflow surprises.          */
+*,
+*::before,
+*::after {
+  box-sizing : border-box; /* Include padding & border in element's total size */
+  margin     : 0;          /* Remove all default browser margins               */
+  padding    : 0;          /* Remove all default browser padding               */
+}
+
+html {
+  scroll-behavior : smooth;  /* Animate anchor link jumps instead of instant snap */
+  font-size       : 100%;    /* Respect the user's browser font-size preference   */
+}
+
+body {
+  background-color : var(--color-bg);   /* Parchment White page background          */
+  color            : var(--color-text); /* Bookish Black as default text color       */
+  font-family      : var(--font-body);  /* Arial as the base font for all text       */
+  font-size        : var(--fs-body);    /* 16px standard body text size              */
+  line-height      : 1.6;               /* 1.6× font-size line spacing for readability */
+  min-height       : 100vh;             /* Body always fills at least the full viewport */
+  display          : flex;              /* Flex container to allow sticky footer      */
+  flex-direction   : column;            /* Stack header, main, footer top to bottom   */
+}
+
+main {
+  flex : 1; /* main grows to fill all available space, pushing footer to bottom */
+}
+
+img {
+  display   : block;   /* Remove inline image gap (images are inline by default) */
+  max-width : 100%;    /* Images never overflow their container                  */
+  height    : auto;    /* Height scales proportionally when width changes        */
+}
+
+ul,
+ol {
+  list-style : none; /* Remove default bullet points and numbering from all lists */
+}
+
+a {
+  color           : var(--color-primary); /* Inkwell Blue as default link color    */
+  text-decoration : none;                 /* Remove underline from links by default */
+  transition      : color var(--transition); /* Animate colour change on hover/focus */
+}
+
+a:hover,
+a:focus {
+  color           : var(--color-accent); /* Switch to Intensity Indigo on interaction */
+  text-decoration : underline;           /* Restore underline on hover for clarity    */
+}
+
+/* Visible focus ring for keyboard navigation (accessibility).
+   :focus-visible only fires for keyboard focus, not mouse clicks,
+   so sighted mouse users don't see distracting outlines.      */
+:focus-visible {
+  outline        : 3px solid var(--color-accent); /* Bright orange ring around focused element */
+  outline-offset : 3px;                           /* Gap between element edge and ring         */
+  border-radius  : var(--radius-sm);              /* Round the corners of the outline          */
+}
+
+address {
+  font-style : normal; /* Browsers italicise <address> by default — reset to normal */
+}
+
+
+/* ── 3. TYPOGRAPHY ────────────────────────────────────────────
+   Sets font, size, weight, colour and spacing for every
+   heading level and common text elements.
+   ─────────────────────────────────────────────────────────── */
+
+h1 {
+  font-family : var(--font-display); /* Courier New — typewriter display font for site title */
+  font-size   : var(--fs-display);   /* Fluid: 28px → 40px                                  */
+  font-weight : 700;                 /* Bold                                                 */
+  line-height : 1.15;                /* Tighter than body — headings don't need as much space */
+  color       : var(--color-text-light); /* White — h1 always appears inside the dark header  */
+}
+
+h2 {
+  font-family   : var(--font-title);    /* Georgia — literary serif for section headings     */
+  font-size     : var(--fs-title-large);/* Fluid: 22px → 30px                               */
+  font-weight   : 700;
+  line-height   : 1.2;
+  color         : var(--color-primary); /* Inkwell Blue                                      */
+  margin-bottom : var(--space-md);      /* 16px space below every h2                         */
+}
+
+h3 {
+  font-family   : var(--font-body);   /* Arial — sans-serif for card and sub-headings       */
+  font-size     : var(--fs-title);    /* Fluid: 18px → 25px                                 */
+  font-weight   : 700;
+  line-height   : 1.3;
+  color         : var(--color-primary);
+  margin-bottom : var(--space-sm);    /* 8px space below every h3                           */
+}
+
+h4,
+h5,
+h6 {
+  font-family : var(--font-body);    /* Arial for minor headings — consistent with h3       */
+  font-weight : 700;
+  color       : var(--color-primary);
+}
+
+p {
+  margin-bottom : var(--space-md); /* 16px space below every paragraph                    */
+  max-width     : 70ch;            /* 70 characters wide max — optimal line length for reading */
+}
+
+p:last-child {
+  margin-bottom : 0; /* Last paragraph in a container needs no extra space below */
+}
+
+blockquote {
+  font-family  : var(--font-title);       /* Georgia italic for quotations — literary feel  */
+  font-style   : italic;
+  font-size    : var(--fs-body-large);    /* Slightly larger than body text                 */
+  color        : var(--color-primary);
+  border-left  : 4px solid var(--color-gold); /* Aged Gold vertical bar on the left         */
+  padding-left : var(--space-lg);         /* Indent text away from the gold bar             */
+  margin       : var(--space-lg) 0;       /* Vertical breathing room above and below        */
+}
+
+cite {
+  font-style  : normal;          /* <cite> is italic by default — reset to normal          */
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  font-family : var(--font-body);
+}
+
+time {
+  font-family : var(--font-body); /* Consistent font for date/time elements               */
+  font-size   : var(--fs-body);
+}
+
+/* Subtitle text used under section headings */
+.section-subtitle {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-subtitle); /* 15px — slightly smaller than body                */
+  color         : var(--color-text);
+  margin-bottom : var(--space-lg);    /* 24px gap before section content begins           */
+}
+
+/* Large introductory paragraph — used on hero and page headers */
+.page-intro {
+  font-family   : var(--font-body-large); /* Comic Sans — friendly, inviting tone         */
+  font-size     : var(--fs-body-large);   /* Fluid: 16px → 20px                          */
+  color         : var(--color-text);
+  margin-bottom : var(--space-xl);        /* 40px gap below the intro before next section */
+  max-width     : 65ch;                   /* Keep line length comfortable to read         */
+}
+
+
+/* ── 4. LAYOUT UTILITIES ──────────────────────────────────────
+   Reusable helper classes applied directly in HTML.
+   ─────────────────────────────────────────────────────────── */
+
+/* Centred content wrapper — constrains width to 1200px */
+.container {
+  width     : 100%;
+  max-width : var(--max-width); /* Never wider than 1200px                            */
+  margin    : 0 auto;           /* Centre horizontally with equal auto side margins   */
+  padding   : 0 var(--space-md);/* 16px padding on left and right prevents edge-touching */
+}
+
+/* Hides element visually but keeps it readable by screen readers.
+   Used on headings that are implied by context but needed for accessibility. */
+.visually-hidden {
+  position : absolute; /* Remove from normal flow                                    */
+  width    : 1px;      /* Collapse to a single pixel — invisible but present in DOM  */
+  height   : 1px;
+  padding  : 0;
+  margin   : -1px;     /* Negative margin pulls it fully out of view                 */
+  overflow : hidden;   /* Clip any overflowing content                               */
+  clip     : rect(0,0,0,0); /* Legacy clip for older browsers                       */
+  border   : 0;
+}
+
+/* Row with a title on the left and a "see all" link on the right */
+.section-header-row {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between; /* Pushes title and link to opposite ends         */
+  flex-wrap       : wrap;          /* Wraps to two lines on narrow screens           */
+  gap             : var(--space-sm);
+  margin-bottom   : var(--space-lg);
+}
+
+/* "View all →" style links */
+.link-see-all {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  font-weight : 700;
+  color       : var(--color-accent); /* Orange — draws attention as a secondary action */
+}
+
+/* Small grey label shown next to optional form fields */
+.optional-label {
+  font-size   : var(--fs-caption); /* 11px — clearly secondary to the field label    */
+  font-family : var(--font-caption);
+  color       : var(--color-text);
+  opacity     : 0.7;               /* Faded so it doesn't compete with the label     */
+}
+
+/* "* Required fields" note shown below forms */
+.required-note {
+  font-family   : var(--font-caption);
+  font-size     : var(--fs-caption);
+  color         : var(--color-text);
+  opacity       : 0.7;
+  margin-bottom : var(--space-md);
+}
+
+
+/* ── 5. BUTTONS ───────────────────────────────────────────────
+   Base .btn class shared by all button variants.
+   Variant classes (.btn-primary etc.) add colour on top.
+   ─────────────────────────────────────────────────────────── */
+
+.btn {
+  display         : inline-block;          /* Allows width/height while sitting inline   */
+  font-family     : var(--font-body);
+  font-size       : var(--fs-body-strong); /* 16px bold                                 */
+  font-weight     : 700;
+  padding         : 10px 22px;             /* Comfortable click target top/bottom/sides  */
+  border-radius   : var(--radius-md);      /* 8px rounded corners                       */
+  border          : 2px solid transparent; /* Placeholder border — coloured by variant  */
+  cursor          : pointer;               /* Hand cursor on hover                      */
+  text-align      : center;
+  text-decoration : none;                  /* Remove underline from anchor buttons      */
+  transition      : background-color var(--transition),
+                    color var(--transition),
+                    border-color var(--transition),
+                    transform var(--transition); /* Animate all interactive properties  */
+  white-space     : nowrap;               /* Prevent button label from line-breaking    */
+}
+
+.btn:hover,
+.btn:focus {
+  transform       : translateY(-2px); /* Subtle lift effect on interaction              */
+  text-decoration : none;             /* Keep underline suppressed on hover             */
+}
+
+/* PRIMARY — solid Inkwell Blue fill */
+.btn-primary {
+  background-color : var(--color-primary); /* #2E4057 fill                               */
+  color            : var(--color-text-light);
+  border-color     : var(--color-primary);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color : #1e2e40; /* Slightly darker Inkwell on hover                       */
+  border-color     : #1e2e40;
+  color            : var(--color-text-light);
+}
+
+/* OUTLINE — transparent fill, Inkwell Blue border */
+.btn-outline {
+  background-color : transparent;
+  color            : var(--color-primary);
+  border-color     : var(--color-primary);
+}
+.btn-outline:hover,
+.btn-outline:focus {
+  background-color : var(--color-primary); /* Fill in on hover — inverts appearance      */
+  color            : var(--color-text-light);
+}
+
+/* ACCENT — solid Intensity Indigo fill */
+.btn-accent {
+  background-color : var(--color-accent); /* #EE583F fill                                */
+  color            : var(--color-text-light);
+  border-color     : var(--color-accent);
+}
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color : #c8402a; /* Darker orange-red on hover                             */
+  border-color     : #c8402a;
+  color            : var(--color-text-light);
+}
+
+/* ADD TO CART — full-width accent button inside gallery table cells */
+.btn-add-to-cart {
+  display          : inline-block;
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  padding          : 8px 18px;
+  border-radius    : var(--radius-md);
+  border           : 2px solid var(--color-accent);
+  background-color : var(--color-accent);
+  color            : var(--color-text-light);
+  cursor           : pointer;
+  transition       : background-color var(--transition), transform var(--transition);
+  width            : 100%;              /* Stretch to full cell width                     */
+  margin-top       : var(--space-sm);   /* 8px gap above the button                      */
+}
+.btn-add-to-cart:hover,
+.btn-add-to-cart:focus {
+  background-color : #c8402a; /* Darker on hover                                        */
+  border-color     : #c8402a;
+  transform        : translateY(-2px);  /* Subtle lift                                   */
+}
+
+
+/* ── 6. HEADER ────────────────────────────────────────────────
+   Sticky top bar present on every page.
+   Contains: logo · site title + tagline · main navigation.
+   ─────────────────────────────────────────────────────────── */
+
+#site-header {
+  background-color : var(--color-primary); /* Inkwell Blue background                    */
+  position         : sticky;               /* Stays at top of viewport when scrolling    */
+  top              : 0;                    /* Anchored to the very top of the screen     */
+  z-index          : 100;                  /* Sits above all page content                */
+  box-shadow       : 0 2px 8px var(--color-shadow); /* Subtle drop shadow below header  */
+}
+
+.header-inner {
+  max-width   : var(--max-width); /* Keep header content within 1200px                  */
+  margin      : 0 auto;           /* Centre the inner content                           */
+  padding     : var(--space-md);  /* 16px padding all around                            */
+  display     : flex;             /* Row layout: logo | title | nav                     */
+  align-items : center;           /* Vertically centre all three sections               */
+  gap         : var(--space-md);  /* 16px gap between logo, title and nav              */
+  flex-wrap   : wrap;             /* Wrap to new lines on small screens                 */
+}
+
+.header-logo a {
+  display : block; /* Make the entire logo area clickable                               */
+}
+
+.header-logo img {
+  width         : 56px;           /* Fixed logo dimensions                              */
+  height        : 56px;
+  object-fit    : contain;        /* Scale image to fit without cropping                */
+  border-radius : var(--radius-md); /* 8px rounded corners on logo box                 */
+  background    : var(--color-bg);  /* Parchment White behind logo for contrast         */
+  padding       : 4px;              /* Small breathing room inside the logo box         */
+}
+
+.header-title {
+  flex : 1; /* Title block expands to fill available space between logo and nav         */
+}
+
+.header-title h1 {
+  font-size   : clamp(18px, 3vw, 28px); /* Fluid: 18px on mobile → 28px on desktop    */
+  font-family : var(--font-display);     /* Courier New — consistent with design tokens */
+  color       : var(--color-text-light); /* White text on dark header                  */
+  line-height : 1.1;
+}
+
+.header-tagline {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-caption); /* 11px — small subtitle below the store name    */
+  color         : var(--color-gold); /* Aged Gold — warm accent colour in dark header */
+  margin-bottom : 0;
+  max-width     : none;
+}
+
+/* Navigation list — horizontal row of links */
+#main-nav ul {
+  display     : flex;
+  gap         : var(--space-sm);  /* 8px gap between nav links                         */
+  flex-wrap   : wrap;             /* Links wrap to next line on very narrow screens     */
+  align-items : center;
+}
+
+#main-nav a {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-subtitle); /* 15px nav links                                */
+  font-weight   : 700;
+  color         : var(--color-text-light);
+  padding       : var(--space-xs) var(--space-sm); /* 4px top/bottom, 8px left/right   */
+  border-radius : var(--radius-sm);
+  transition    : background-color var(--transition), color var(--transition);
+}
+
+#main-nav a:hover,
+#main-nav a:focus {
+  background-color : rgba(255,255,255,0.15); /* Semi-transparent white highlight on hover */
+  color            : var(--color-gold);       /* Aged Gold text on hover                  */
+  text-decoration  : none;
+}
+
+/* Active page link — visually indicates which page the user is on */
+#main-nav a[aria-current="page"] {
+  color        : var(--color-gold);           /* Gold text for active link                */
+  border-bottom: 2px solid var(--color-gold); /* Underline to reinforce active state      */
+}
+
+/* MOBILE — stack elements vertically below 768px */
+@media (max-width: 767px) {
+  .header-inner {
+    flex-direction : column;    /* Logo, title and nav stack vertically               */
+    align-items    : flex-start;
+  }
+  #main-nav { width : 100%; }  /* Nav takes full width                               */
+  #main-nav ul { gap : var(--space-xs); }
+  #main-nav a { font-size : 13px; padding : 6px 10px; }
+  .header-logo img { width : 44px; height : 44px; }
+}
+
+/* TABLET — switch to horizontal layout above 768px */
+@media (min-width: 768px) {
+  .header-inner { flex-wrap : nowrap; } /* No wrapping — single row                   */
+  .header-logo img { width : 64px; height : 64px; }
+}
+
+/* DESKTOP — add more horizontal padding above 1024px */
+@media (min-width: 1024px) {
+  .header-inner { padding : var(--space-md) var(--space-xl); } /* 16px top, 40px sides */
+}
+
+
+/* ── 7. FOOTER ────────────────────────────────────────────────
+   Bottom bar on every page.
+   Contains: brand · newsletter form · social links · nav links.
+   ─────────────────────────────────────────────────────────── */
+
+#site-footer {
+  background-color : var(--color-primary); /* Inkwell Blue — matches header for consistency */
+  color            : var(--color-text-light);
+  margin-top       : var(--space-2xl);     /* 64px breathing room above footer              */
+}
+
+.footer-inner {
+  max-width     : var(--max-width);
+  margin        : 0 auto;
+  padding       : var(--space-xl) var(--space-md); /* 40px top/bottom, 16px sides          */
+  display       : grid;
+  grid-template-columns : 1fr; /* Mobile: single column stack                            */
+  gap           : var(--space-xl);          /* 40px gap between footer sections            */
+}
+
+/* Logo image inside footer brand block */
+.footer-brand img {
+  width         : 52px;
+  height        : 52px;
+  object-fit    : contain;
+  background    : var(--color-bg);      /* Parchment White behind logo                   */
+  border-radius : var(--radius-md);
+  padding       : 4px;
+  margin-bottom : var(--space-sm);
+}
+
+.footer-brand-name {
+  font-family   : var(--font-title);        /* Georgia serif — literary feel in footer   */
+  font-size     : var(--fs-title);
+  font-weight   : 700;
+  color         : var(--color-text-light);
+  margin-bottom : var(--space-xs);
+}
+
+.footer-tagline {
+  font-family : var(--font-caption);
+  font-size   : var(--fs-caption);
+  color       : var(--color-gold); /* Aged Gold tagline in footer                        */
+}
+
+/* Newsletter section heading style */
+.footer-newsletter h2 {
+  font-family    : var(--font-body);
+  font-size      : var(--fs-subtitle);
+  font-weight    : 700;
+  color          : var(--color-gold);
+  margin-bottom  : var(--space-sm);
+  text-transform : uppercase;     /* All-caps label style                               */
+  letter-spacing : 0.05em;        /* Spaced out characters for label feel               */
+}
+
+.footer-newsletter p {
+  font-size     : var(--fs-caption);          /* 11px — small helper text              */
+  color         : rgba(255,255,255,0.75);      /* Faded white                          */
+  margin-bottom : var(--space-sm);
+}
+
+.footer-newsletter form {
+  display   : flex;      /* Email input and button sit side by side                    */
+  flex-wrap : wrap;      /* Stack on very narrow screens                               */
+  gap       : var(--space-sm);
+}
+
+.footer-newsletter label {
+  display : none; /* Label is visually hidden — placeholder text serves the purpose    */
+}
+
+.footer-newsletter input[type="email"] {
+  flex             : 1;                         /* Input expands to fill available width */
+  min-width        : 180px;                     /* Never collapses below 180px           */
+  padding          : 10px var(--space-md);
+  border           : 1px solid var(--color-gold);
+  border-radius    : var(--radius-md);
+  background-color : rgba(255,255,255,0.1);     /* Subtle translucent white field        */
+  color            : var(--color-text-light);
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body);
+}
+
+.footer-newsletter input[type="email"]::placeholder {
+  color : rgba(255,255,255,0.5); /* Faded placeholder text inside dark input           */
+}
+
+.footer-newsletter button {
+  padding          : 10px var(--space-lg);
+  background-color : var(--color-gold);    /* Aged Gold subscribe button                */
+  color            : var(--color-primary); /* Inkwell Blue text on gold                 */
+  border           : none;
+  border-radius    : var(--radius-md);
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  cursor           : pointer;
+  transition       : background-color var(--transition);
+}
+.footer-newsletter button:hover,
+.footer-newsletter button:focus {
+  background-color : #a89340; /* Darker gold on hover                                  */
+}
+
+/* Social and nav heading labels */
+.footer-social h3,
+.footer-nav h3 {
+  font-family    : var(--font-body);
+  font-size      : var(--fs-subtitle);
+  font-weight    : 700;
+  color          : var(--color-gold);
+  margin-bottom  : var(--space-sm);
+  text-transform : uppercase;
+  letter-spacing : 0.05em;
+}
+
+/* Social and nav links stack vertically */
+.footer-social ul,
+.footer-nav ul {
+  display        : flex;
+  flex-direction : column; /* Vertical list of links                                   */
+  gap            : var(--space-xs);
+}
+
+.footer-social a,
+.footer-nav a {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : rgba(255,255,255,0.8); /* Slightly faded white links                   */
+  transition  : color var(--transition);
+}
+.footer-social a:hover,
+.footer-social a:focus,
+.footer-nav a:hover,
+.footer-nav a:focus {
+  color           : var(--color-gold); /* Warm gold on hover                           */
+  text-decoration : none;
+}
+
+/* Thin copyright bar at very bottom of footer */
+.footer-bottom {
+  background-color : rgba(0,0,0,0.2); /* Slightly darker than footer — subtle separation */
+  text-align       : center;
+  padding          : var(--space-md);
+}
+.footer-bottom p {
+  font-family   : var(--font-caption);
+  font-size     : var(--fs-caption);
+  color         : rgba(255,255,255,0.6); /* Faded copyright text                       */
+  margin-bottom : 0;
+  max-width     : none; /* Override global p max-width — copyright spans full width    */
+}
+
+/* TABLET — two-column footer grid */
+@media (min-width: 768px) {
+  .footer-inner {
+    grid-template-columns : 1fr 1fr; /* Brand+newsletter | Social+nav                  */
+    padding               : var(--space-xl) var(--space-lg);
+  }
+}
+
+/* DESKTOP — four-column footer grid */
+@media (min-width: 1024px) {
+  .footer-inner {
+    grid-template-columns : 1.5fr 2fr 1fr 1fr; /* Brand | Newsletter | Social | Nav    */
+    padding               : var(--space-xl);
+  }
+}
+
+
+/* ── 8. SHARED FORM STYLES ────────────────────────────────────
+   Applied to every form on About Us and Events pages.
+   ─────────────────────────────────────────────────────────── */
+
+/* Wraps each label + input pair in a vertical stack */
+.form-group {
+  display        : flex;
+  flex-direction : column; /* Label sits above input                                   */
+  gap            : var(--space-xs); /* 4px between label and input                     */
+  margin-bottom  : var(--space-md); /* 16px between each form field                   */
+}
+
+/* Form field labels */
+.form-group label {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body-strong); /* 16px bold — clearly readable                */
+  font-weight : 700;
+  color       : var(--color-primary);  /* Inkwell Blue labels                         */
+}
+
+/* All text input types, select and textarea share identical styling */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+  width            : 100%;                    /* Full width of parent container         */
+  padding          : 10px var(--space-md);    /* Comfortable input padding              */
+  border           : 2px solid var(--color-border); /* Aged Gold border                */
+  border-radius    : var(--radius-md);
+  background-color : var(--color-card-bg);    /* White background                      */
+  color            : var(--color-text);       /* Bookish Black text                    */
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body);
+  transition       : border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Focused input — border changes to Inkwell Blue with a glow ring */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color : var(--color-primary);                  /* Inkwell Blue border on focus */
+  box-shadow   : 0 0 0 3px rgba(46,64,87,0.15);        /* Subtle blue glow ring        */
+  outline      : none;                                   /* Remove browser default outline */
+}
+
+.form-group textarea {
+  resize     : vertical;  /* Allow user to drag textarea taller but not wider           */
+  min-height : 120px;     /* Minimum comfortable height for messages                   */
+}
+
+.form-group select {
+  appearance : auto;   /* Use browser's native dropdown arrow                          */
+  cursor     : pointer;
+}
+
+/* Radio button group — options laid out in a row */
+.radio-group {
+  display   : flex;
+  flex-wrap : wrap;      /* Wrap to new line if too many options for one row           */
+  gap       : var(--space-md);
+}
+
+/* Radio and checkbox labels — clickable row of icon + text */
+.radio-group label,
+.checkbox-label {
+  display     : flex;
+  align-items : center;
+  gap         : var(--space-sm); /* 8px between the input control and its text label  */
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  cursor      : pointer;         /* Whole label row is clickable                      */
+}
+
+/* Grouped radio buttons inside a labelled border box */
+fieldset {
+  border        : 2px solid var(--color-border);
+  border-radius : var(--radius-md);
+  padding       : var(--space-md);
+}
+
+fieldset legend {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body-strong);
+  font-weight : 700;
+  color       : var(--color-primary);
+  padding     : 0 var(--space-sm); /* Horizontal padding creates gap in border line   */
+}
+
+/* All submit buttons across all forms */
+form button[type="submit"] {
+  display          : inline-block;
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  padding          : 12px var(--space-xl); /* Taller than standard buttons — main CTA */
+  background-color : var(--color-primary);
+  color            : var(--color-text-light);
+  border           : 2px solid var(--color-primary);
+  border-radius    : var(--radius-md);
+  cursor           : pointer;
+  transition       : background-color var(--transition), transform var(--transition);
+}
+form button[type="submit"]:hover,
+form button[type="submit"]:focus {
+  background-color : #1e2e40; /* Darker Inkwell on hover                                */
+  transform        : translateY(-2px);
+}
+
+/* Inline confirmation / success message boxes */
+[role="alert"] {
+  padding          : var(--space-md) var(--space-lg);
+  border-radius    : var(--radius-md);
+  background-color : #d4edda;  /* Light green success background                       */
+  border           : 1px solid #c3e6cb;
+  color            : #155724;  /* Dark green text for readability on light green        */
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body);
+  margin-bottom    : var(--space-lg);
+}
+[role="alert"] p {
+  margin-bottom : 0;
+  max-width     : none; /* Override global max-width — alert spans full width         */
+}
+
+
+/* ── 9. SHARED SECTION SPACING ────────────────────────────────
+   Every direct <section> inside <main> gets consistent
+   vertical padding and horizontal centering automatically.
+   ─────────────────────────────────────────────────────────── */
+
+main > section {
+  padding   : var(--space-xl) var(--space-md); /* 40px top/bottom, 16px sides — mobile */
+  max-width : var(--max-width); /* Cap section width at 1200px                         */
+  margin    : 0 auto;           /* Centre each section                                 */
+  width     : 100%;
+}
+
+@media (min-width: 768px) {
+  main > section {
+    padding : var(--space-xl) var(--space-lg); /* 40px top/bottom, 24px sides — tablet */
+  }
+}
+
+@media (min-width: 1024px) {
+  main > section {
+    padding : var(--space-2xl) var(--space-xl); /* 64px top/bottom, 40px sides — desktop */
+  }
+}
+
+
+/* ── 10. SHARED CARD STYLES ───────────────────────────────────
+   Base card appearance reused across all page-specific files.
+   ─────────────────────────────────────────────────────────── */
+
+.card {
+  background-color : var(--color-card-bg);   /* White surface                          */
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);        /* 16px rounded corners                  */
+  padding          : var(--space-lg);
+  box-shadow       : 0 2px 8px var(--color-shadow); /* Subtle elevation shadow         */
+  transition       : transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+  transform  : translateY(-4px);                     /* Lift card upward on hover      */
+  box-shadow : 0 6px 20px var(--color-shadow);       /* Deeper shadow as card lifts    */
+}
+
+/* Small pill badge showing product category (e.g. "Book", "Magazine") */
+.product-tag {
+  display          : inline-block;
+  font-family      : var(--font-caption);
+  font-size        : var(--fs-caption);      /* 11px                                   */
+  font-weight      : 700;
+  padding          : 3px 10px;
+  border-radius    : 20px;                   /* Pill shape                             */
+  background-color : var(--color-soft);      /* Dusty Rose background                  */
+  color            : var(--color-primary);   /* Inkwell Blue text                      */
+  text-transform   : uppercase;
+  letter-spacing   : 0.04em;
+  margin-bottom    : var(--space-xs);
+}
+
+/* Price displayed below product name — stands out in orange */
+.product-price {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body-strong); /* 16px bold                                  */
+  font-weight   : 700;
+  color         : var(--color-accent);   /* Intensity Indigo — draws the eye to price  */
+  margin-bottom : var(--space-sm);
+}

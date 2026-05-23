@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Haven Bookstore — Gallery</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER
+       Includes: client logo · webpage title · navigation bar
+       ════════════════════════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-inner">
+
+      <div class="header-logo">
+        <a href="index.html">
+          <img
+            src="media/logo.png"
+            alt="Book Haven Bookstore — open book with flower illustration in Inkwell Blue"
+            width="80"
+            height="80"
+          />
+        </a>
+      </div>
+
+      <div class="header-title">
+        <h1>Book Haven Bookstore</h1>
+        <p class="header-tagline">Where every page opens a new world</p>
+      </div>
+
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- /HEADER -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN
+       ════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+
+    <!-- ─────────────────────────────────────────────────────
+         GALLERY PAGE HEADER + VIEW CART BUTTON
+         Requirement: "View Shopping Cart" button at top of page
+         ───────────────────────────────────────────────────── -->
+    <section id="gallery-header" aria-labelledby="gallery-heading">
+      <div class="gallery-header-inner">
+
+        <div class="gallery-title-block">
+          <h2 id="gallery-heading">Our Collection</h2>
+          <p>
+            Browse all books, magazines, and bookstore merchandise.
+            Click "Add to Cart" on any item to build your order.
+          </p>
+        </div>
+
+        <!-- VIEW CART BUTTON — top right, opens modal (wired by cart.js) -->
+        <button
+          id="view-cart-btn"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="cart-modal"
+          aria-label="View shopping cart"
+        >
+          View Cart
+          <!-- Cart item count badge — updated by cart.js -->
+          <span id="cart-count" aria-live="polite" aria-label="items in cart">0</span>
+        </button>
+
+      </div>
+    </section>
+    <!-- /GALLERY HEADER -->
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SHOPPING CART MODAL
+         Requirement:
+           - Modal showing currently added items
+           - "Clear Cart" button — clears all items
+           - "Process Order" button — dialog "Thank you for your order."
+         Behaviour wired by: js/cart.js
+         ───────────────────────────────────────────────────── -->
+    <div
+      id="cart-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-modal-heading"
+      hidden
+    >
+      <div class="cart-modal-inner">
+
+        <div class="cart-modal-header">
+          <h2 id="cart-modal-heading">Your Shopping Cart</h2>
+          <button
+            id="cart-modal-close"
+            type="button"
+            aria-label="Close shopping cart"
+          >&times;</button>
+        </div>
+
+        <!-- Cart item list — populated by cart.js -->
+        <div id="cart-items-list" aria-live="polite">
+          <p id="cart-empty-msg">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-modal-footer">
+          <p class="cart-total">
+            Total: <strong id="cart-total-amount">$0.00</strong>
+          </p>
+          <div class="cart-modal-buttons">
+            <!-- CLEAR CART — behaviour: cart.js -->
+            <button id="clear-cart-btn" type="button">Clear Cart</button>
+            <!-- PROCESS ORDER — behaviour: cart.js (alert "Thank you for your order.") -->
+            <button id="process-order-btn" type="button">Process Order</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /CART MODAL -->
+
+    <!-- Modal backdrop — toggled by cart.js -->
+    <div id="cart-modal-backdrop" hidden aria-hidden="true"></div>
+
+
+    <!-- ─────────────────────────────────────────────────────
+         GALLERY GRID — 3 × 3 PRODUCT TABLE
+         Requirement:
+           - Items in a tabular format
+           - Image + brief description + "Add to Cart" button per item
+         "Add to Cart" behaviour wired by: js/cart.js
+         ───────────────────────────────────────────────────── -->
+    <section id="gallery-grid-section" aria-labelledby="gallery-grid-heading">
+
+      <h2 id="gallery-grid-heading" class="visually-hidden">All products</h2>
+
+      <table id="gallery-table" aria-label="Book Haven product gallery — 9 items, 3 columns">
+
+        <caption>All products available at Book Haven Bookstore</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Books</th>
+            <th scope="col">Magazines</th>
+            <th scope="col">Merchandise</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- ── ROW 1 ─────────────────────────────────────── -->
+          <tr>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-brie-mine">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/orange_up.png"
+                    alt="Brie Mine 4Ever — orange book cover standing upright on a white surface"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Brie Mine 4Ever</h3>
+                  <p class="gallery-item-description">
+                    A delightful romantic comedy set in the world of artisan
+                    cheesemaking — perfect for food and fiction lovers alike.
+                  </p>
+                  <p class="gallery-item-price">$14.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="brie-mine"
+                    data-item-name="Brie Mine 4Ever"
+                    data-item-price="14.99"
+                    aria-label="Add Brie Mine 4Ever to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-ball">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/brown_down.png"
+                    alt="Ball magazine — stacked copies of a pickleball sports magazine"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Ball</h3>
+                  <p class="gallery-item-description">
+                    The go-to magazine for pickleball enthusiasts — strategy,
+                    player profiles, gear reviews, and tournament news.
+                  </p>
+                  <p class="gallery-item-price">$6.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="ball"
+                    data-item-name="Ball Magazine"
+                    data-item-price="6.99"
+                    aria-label="Add Ball magazine to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-tote">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/bag.png"
+                    alt="Canvas tote bag with bold black block lettering: ALL I DO IS READ READ READ"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">All I Do Is Read Tote Bag</h3>
+                  <p class="gallery-item-description">
+                    A sturdy canvas tote bag with bold black block lettering.
+                    Perfect for carrying your next haul of books.
+                  </p>
+                  <p class="gallery-item-price">$19.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="tote"
+                    data-item-name="All I Do Is Read Tote Bag"
+                    data-item-price="19.99"
+                    aria-label="Add All I Do Is Read Tote Bag to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+          <!-- /ROW 1 -->
+
+
+          <!-- ── ROW 2 ─────────────────────────────────────── -->
+          <tr>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-glory-riders">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/blue_up.png"
+                    alt="Glory Riders — blue book cover standing upright on a white surface"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Glory Riders</h3>
+                  <p class="gallery-item-description">
+                    An immersive non-fiction journey into motorcycle culture,
+                    brotherhood, and the spirit of the open road.
+                  </p>
+                  <p class="gallery-item-price">$16.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="glory-riders"
+                    data-item-name="Glory Riders"
+                    data-item-price="16.99"
+                    aria-label="Add Glory Riders to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-travel">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/green_down.png"
+                    alt="Travel magazine — stacked copies showing a lush forest path on the cover"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Travel</h3>
+                  <p class="gallery-item-description">
+                    Inspiring travel stories, destination guides, packing tips,
+                    and photography from around the world.
+                  </p>
+                  <p class="gallery-item-price">$7.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="travel"
+                    data-item-name="Travel Magazine"
+                    data-item-price="7.99"
+                    aria-label="Add Travel magazine to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-notebook">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/notebook.png"
+                    alt="Book Haven Bookstore branded notebook — kraft brown cover with logo and store name"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Book Haven Notebook</h3>
+                  <p class="gallery-item-description">
+                    A beautifully crafted branded notebook — ideal for
+                    journaling, notes, or capturing story ideas.
+                  </p>
+                  <p class="gallery-item-price">$9.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="notebook"
+                    data-item-name="Book Haven Notebook"
+                    data-item-price="9.99"
+                    aria-label="Add Book Haven Notebook to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+          <!-- /ROW 2 -->
+
+
+          <!-- ── ROW 3 ─────────────────────────────────────── -->
+          <tr>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-sorcerers">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/black_up.png"
+                    alt="Sorcerer's Shadowed Chronicles — dark navy fantasy book standing upright"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Sorcerer's Shadowed Chronicles</h3>
+                  <p class="gallery-item-description">
+                    An epic fantasy novel filled with magic, intrigue, and
+                    unforgettable characters in a richly built world.
+                  </p>
+                  <p class="gallery-item-price">$18.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="sorcerers"
+                    data-item-name="Sorcerer's Shadowed Chronicles"
+                    data-item-price="18.99"
+                    aria-label="Add Sorcerer's Shadowed Chronicles to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-eat">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/grey_down.png"
+                    alt="Eat. magazine — stacked copies showing golden crispy food on the cover"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Eat.</h3>
+                  <p class="gallery-item-description">
+                    A magazine for foodies — recipes, restaurant reviews,
+                    chef interviews, and food culture from around the globe.
+                  </p>
+                  <p class="gallery-item-price">$7.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="eat"
+                    data-item-name="Eat. Magazine"
+                    data-item-price="7.99"
+                    aria-label="Add Eat. magazine to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+            <td class="gallery-cell">
+              <div class="gallery-item" id="item-stickers">
+                <div class="gallery-item-image">
+                  <img
+                    src="media/stickers.png"
+                    alt="Set of four Book Haven Bookstore stickers promoting reading — includes Read Local sticker"
+                  />
+                </div>
+                <div class="gallery-item-info">
+                  <h3 class="gallery-item-title">Reading Sticker Set</h3>
+                  <p class="gallery-item-description">
+                    A set of four Book Haven stickers celebrating reading.
+                    Great for laptops, water bottles, and notebooks.
+                  </p>
+                  <p class="gallery-item-price">$4.99</p>
+                  <button
+                    type="button"
+                    class="btn-add-to-cart"
+                    data-item-id="stickers"
+                    data-item-name="Reading Sticker Set"
+                    data-item-price="4.99"
+                    aria-label="Add Reading Sticker Set to cart"
+                  >Add to Cart</button>
+                </div>
+              </div>
+            </td>
+
+          </tr>
+          <!-- /ROW 3 -->
+
+        </tbody>
+
+      </table>
+
+    </section>
+    <!-- /GALLERY GRID -->
+
+
+  </main>
+  <!-- /MAIN -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════ -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <img src="media/logo.png" alt="Book Haven Bookstore logo" width="60" height="60" />
+        <p class="footer-brand-name">Book Haven Bookstore</p>
+        <p class="footer-tagline">Where every page opens a new world</p>
+      </div>
+
+      <div class="footer-newsletter">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>New arrivals, promos &amp; events — straight to your inbox.</p>
+        <form id="newsletter-form" action="javascript:void(0)" method="post" aria-label="Newsletter subscription" onsubmit="return false">
+          <label for="footer-email">Your email address</label>
+          <input type="email" id="footer-email" name="email" placeholder="you@example.com" required aria-required="true" />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <nav class="footer-social" aria-label="Social media links">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="https://www.facebook.com"  target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Facebook">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Instagram">Instagram</a></li>
+          <li><a href="https://www.twitter.com"   target="_blank" rel="noopener noreferrer" aria-label="Book Haven on X (Twitter)">X (Twitter)</a></li>
+          <li><a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Pinterest">Pinterest</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </nav>
+
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Book Haven Bookstore. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- /FOOTER -->
+
+
+  <!-- JS: general (newsletter) + cart (gallery logic) -->
+  <script src="js/general.js" defer></script>
+  <script src="js/cart.js" defer></script>
+
+</body>
+</html>

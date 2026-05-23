@@ -1,0 +1,430 @@
+/* ════════════════════════════════════════════════════════════
+   home.css — Book Haven Bookstore
+   PURPOSE : Styles exclusive to index.html (Homepage).
+   SECTIONS : hero · promos · featured products ·
+              shopping perks · categories
+   Loads AFTER general.css — inherits all tokens and resets.
+   ════════════════════════════════════════════════════════════ */
+
+
+/* ── HERO ─────────────────────────────────────────────────────
+   First section visitors see — large headline, highlights
+   list, CTA buttons, and a bookstore image side by side.
+   ─────────────────────────────────────────────────────────── */
+
+#hero {
+  background-color : var(--color-bg-section); /* Slightly darker parchment — differentiates hero from page */
+  border-bottom    : 3px solid var(--color-gold); /* Aged Gold line separates hero from next section       */
+}
+
+.hero-inner {
+  display        : flex;
+  flex-direction : column; /* Mobile: text above image, stacked vertically             */
+  gap            : var(--space-xl); /* 40px gap between text block and image           */
+  align-items    : center;
+}
+
+.hero-text {
+  flex : 1; /* Text column expands to fill available width on wider screens            */
+}
+
+.hero-text h2 {
+  font-family   : var(--font-display); /* Courier New — typewriter feel for main headline */
+  font-size     : var(--fs-display);   /* Fluid 28px → 40px                              */
+  color         : var(--color-primary);
+  margin-bottom : var(--space-md);     /* 16px below headline before description          */
+}
+
+.hero-description {
+  font-family   : var(--font-body-large); /* Comic Sans — warm, inviting introductory tone */
+  font-size     : var(--fs-body-large);   /* Fluid 16px → 20px                            */
+  color         : var(--color-text);
+  margin-bottom : var(--space-lg);        /* 24px below description before the list        */
+  max-width     : 55ch;                   /* Keep lines comfortably short                  */
+}
+
+.highlights-list {
+  margin-bottom  : var(--space-lg); /* 24px below list before the CTA buttons            */
+  display        : flex;
+  flex-direction : column;          /* Each bullet on its own line                       */
+  gap            : var(--space-sm); /* 8px between bullets                               */
+}
+
+.highlights-list li {
+  font-family  : var(--font-body);
+  font-size    : var(--fs-body);
+  color        : var(--color-text);
+  padding-left : var(--space-lg); /* 24px indent creates space for the emoji bullet     */
+  position     : relative;        /* Needed so ::before can be positioned absolutely    */
+}
+
+.highlights-list li::before {
+  content     : '📖';   /* Book emoji as a decorative bullet point                     */
+  position    : absolute;
+  left        : 0;       /* Anchored at the left edge of the padding area              */
+  font-size   : 14px;
+  line-height : 1.6;     /* Matches body line-height so emoji aligns with text         */
+}
+
+.hero-buttons {
+  display   : flex;
+  flex-wrap : wrap;       /* Buttons wrap to next line on very narrow screens           */
+  gap       : var(--space-md); /* 16px gap between the two CTA buttons                */
+}
+
+.hero-image {
+  flex      : 1;          /* Image column shares remaining width with text block       */
+  width     : 100%;
+  max-width : 500px;      /* Never wider than 500px on its own                        */
+  margin    : 0 auto;     /* Centre image on mobile when it's full width              */
+}
+
+.hero-image img {
+  width         : 100%;
+  border-radius : var(--radius-lg);  /* 16px rounded corners                          */
+  box-shadow    : 0 8px 24px var(--color-shadow); /* Deep shadow for depth            */
+  object-fit    : cover;             /* Crop image to fill without distorting          */
+  max-height    : 380px;             /* Cap height on mobile so it doesn't dominate    */
+}
+
+/* TABLET — switch hero from stacked to side-by-side layout */
+@media (min-width: 768px) {
+  .hero-inner {
+    flex-direction : row;         /* Text left, image right                            */
+    align-items    : flex-start;  /* Both columns start at the top                    */
+  }
+  .hero-image {
+    max-width : 400px; /* Slightly constrain image width on tablet                    */
+    margin    : 0;
+  }
+  .hero-image img {
+    max-height : 440px; /* Taller image on tablet                                     */
+  }
+}
+
+/* DESKTOP — allow image to be slightly wider */
+@media (min-width: 1024px) {
+  .hero-image {
+    max-width : 480px;
+  }
+}
+
+
+/* ── PROMOS ───────────────────────────────────────────────────
+   Three promotional offer cards with badges, headline,
+   description, and a shop button each.
+   ─────────────────────────────────────────────────────────── */
+
+#promos {
+  background-color : var(--color-bg); /* Parchment White — alternates with hero's darker bg */
+}
+
+.promo-grid {
+  display               : grid;
+  grid-template-columns : 1fr; /* Mobile: single column                                */
+  gap                   : var(--space-lg); /* 24px between cards                       */
+}
+
+.promo-card {
+  background-color : var(--color-card-bg);           /* White card surface             */
+  border           : 2px solid var(--color-gold);    /* Aged Gold border               */
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-lg);
+  position         : relative;   /* Needed if badge is positioned absolutely in future */
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+}
+
+.promo-card:hover {
+  transform  : translateY(-4px);             /* Lift card upward on hover              */
+  box-shadow : 0 8px 24px var(--color-shadow); /* Stronger shadow as card rises        */
+}
+
+.promo-badge {
+  display          : inline-block;
+  font-family      : var(--font-caption);
+  font-size        : var(--fs-caption);    /* 11px small badge text                    */
+  font-weight      : 700;
+  text-transform   : uppercase;
+  letter-spacing   : 0.06em;              /* Spaced caps for badge label feel          */
+  padding          : 4px 12px;
+  border-radius    : 20px;                /* Pill shape                               */
+  background-color : var(--color-accent); /* Intensity Indigo — eye-catching           */
+  color            : var(--color-text-light);
+  margin-bottom    : var(--space-sm);
+}
+
+.promo-card h3 {
+  font-size     : var(--fs-title);   /* Fluid 18px → 25px                             */
+  margin-bottom : var(--space-sm);
+  color         : var(--color-primary);
+}
+
+.promo-card p {
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  margin-bottom : var(--space-lg);   /* 24px gap between text and button              */
+}
+
+/* TABLET — two cards per row */
+@media (min-width: 768px) {
+  .promo-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+/* DESKTOP — all three cards in one row */
+@media (min-width: 1024px) {
+  .promo-grid {
+    grid-template-columns : repeat(3, 1fr);
+  }
+}
+
+
+/* ── FEATURED PRODUCTS ────────────────────────────────────────
+   Four new arrival product cards shown as a preview.
+   Each card: cover image · tag · title · description · price · button.
+   ─────────────────────────────────────────────────────────── */
+
+#featured-products {
+  background-color : var(--color-bg-section); /* Alternating section background        */
+}
+
+.product-preview-grid {
+  display               : grid;
+  grid-template-columns : 1fr; /* Mobile: one card per row                            */
+  gap                   : var(--space-lg);
+}
+
+.product-preview-card {
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  overflow         : hidden;   /* Clips the image zoom effect inside card corners      */
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+  display          : flex;
+  flex-direction   : column;   /* Image on top, info below                            */
+}
+
+.product-preview-card:hover {
+  transform  : translateY(-4px);
+  box-shadow : 0 8px 24px var(--color-shadow);
+}
+
+.product-image-wrap {
+  width      : 100%;
+  height     : 200px;         /* Fixed height creates uniform card tops                */
+  overflow   : hidden;        /* Clips image when it zooms on hover                   */
+  background : var(--color-bg-section); /* Fallback if image fails to load            */
+}
+
+.product-image-wrap img {
+  width      : 100%;
+  height     : 100%;
+  object-fit : cover;         /* Crop image to fill without distorting                */
+  transition : transform 0.4s ease; /* Slow zoom — more dramatic than standard 0.2s  */
+}
+
+/* Zoom image slightly when parent card is hovered */
+.product-preview-card:hover .product-image-wrap img {
+  transform : scale(1.05); /* 5% zoom — subtle and elegant                            */
+}
+
+.product-info {
+  padding        : var(--space-md); /* 16px inner padding for text content             */
+  display        : flex;
+  flex-direction : column;
+  flex           : 1;               /* Info block expands to fill remaining card height */
+  gap            : var(--space-xs); /* 4px between tag, title, description, price      */
+}
+
+.product-info h3 {
+  font-size : var(--fs-subtitle); /* 15px — card titles slightly smaller than sections */
+}
+
+.product-info p {
+  font-family   : var(--font-caption);
+  font-size     : var(--fs-caption); /* 11px captions below title                    */
+  color         : var(--color-text);
+  margin-bottom : 0;
+}
+
+.product-info .btn {
+  margin-top : auto;   /* Pushes button to bottom of card regardless of content height */
+  width      : 100%;
+  text-align : center;
+}
+
+/* SMALL TABLET — two cards per row */
+@media (min-width: 600px) {
+  .product-preview-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+/* DESKTOP — four cards in one row */
+@media (min-width: 1024px) {
+  .product-preview-grid {
+    grid-template-columns : repeat(4, 1fr);
+  }
+  .product-image-wrap {
+    height : 220px; /* Taller image area on desktop                                    */
+  }
+}
+
+
+/* ── SHOPPING PERKS ───────────────────────────────────────────
+   Four value-proposition items on a dark Inkwell Blue strip.
+   ─────────────────────────────────────────────────────────── */
+
+#shopping-perks {
+  background-color : var(--color-primary); /* Dark Inkwell Blue — stands out strongly  */
+}
+
+#shopping-perks h2 {
+  color         : var(--color-text-light); /* White heading on dark background         */
+  text-align    : center;
+  margin-bottom : var(--space-xl);         /* 40px gap below heading before grid       */
+}
+
+.perks-grid {
+  display               : grid;
+  grid-template-columns : 1fr; /* Mobile: single column                                */
+  gap                   : var(--space-lg);
+}
+
+.perk-item {
+  display          : flex;
+  flex-direction   : column;
+  align-items      : center;   /* Centre icon, title, text horizontally               */
+  text-align       : center;
+  background-color : rgba(255,255,255,0.08); /* Barely-visible white panel on dark bg  */
+  border           : 1px solid rgba(199,182,94,0.4); /* Faint gold border             */
+  border-radius    : var(--radius-lg);
+  padding          : var(--space-lg);
+  transition       : background-color var(--transition);
+}
+
+.perk-item:hover {
+  background-color : rgba(255,255,255,0.14); /* Slightly brighter panel on hover      */
+}
+
+.perk-item img {
+  width         : 56px;
+  height        : 56px;
+  object-fit    : contain;
+  margin-bottom : var(--space-md);
+}
+
+.perk-item h3 {
+  font-size     : var(--fs-subtitle); /* 15px perk title                              */
+  color         : var(--color-gold);  /* Aged Gold titles on dark background          */
+  margin-bottom : var(--space-sm);
+}
+
+.perk-item p {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : rgba(255,255,255,0.85); /* Slightly faded white body text             */
+  max-width   : 28ch;    /* Narrow max-width keeps perk descriptions concise          */
+  margin      : 0 auto;  /* Centre the short paragraph                                */
+}
+
+/* SMALL TABLET — two perks per row */
+@media (min-width: 600px) {
+  .perks-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+/* DESKTOP — all four perks in one row */
+@media (min-width: 1024px) {
+  .perks-grid {
+    grid-template-columns : repeat(4, 1fr);
+  }
+}
+
+
+/* ── CATEGORIES ───────────────────────────────────────────────
+   Five product category cards — image, name, description,
+   and a browse link each.
+   ─────────────────────────────────────────────────────────── */
+
+#categories {
+  background-color : var(--color-bg); /* Returns to Parchment White                   */
+}
+
+.categories-grid {
+  display               : grid;
+  grid-template-columns : 1fr; /* Mobile: one card per row                            */
+  gap                   : var(--space-lg);
+}
+
+.category-card {
+  background-color : var(--color-card-bg);
+  border           : 2px solid var(--color-border); /* Aged Gold border               */
+  border-radius    : var(--radius-lg);
+  overflow         : hidden;   /* Clips image to card rounded corners                 */
+  text-align       : center;
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+  display          : flex;
+  flex-direction   : column;   /* Image → title → description → button, top to bottom */
+}
+
+.category-card:hover {
+  transform  : translateY(-4px);
+  box-shadow : 0 8px 24px var(--color-shadow);
+}
+
+.category-card img {
+  width      : 100%;
+  height     : 160px;    /* Fixed height keeps all category images the same size      */
+  object-fit : cover;
+}
+
+.category-card h3 {
+  font-size : var(--fs-subtitle);
+  color     : var(--color-primary);
+  padding   : var(--space-md) var(--space-md) var(--space-xs); /* Top, sides, tiny bottom */
+  margin    : 0;
+}
+
+.category-card p {
+  font-family : var(--font-caption);
+  font-size   : var(--fs-caption);
+  color       : var(--color-text);
+  padding     : 0 var(--space-md);
+  margin      : 0 0 var(--space-md);
+  flex        : 1; /* Description grows to push button to card bottom                 */
+}
+
+.category-card .btn {
+  margin  : 0 var(--space-md) var(--space-md); /* 16px margin sides and bottom       */
+  display : block;  /* Full-width button inside the card                              */
+}
+
+/* SMALL TABLET — two per row */
+@media (min-width: 600px) {
+  .categories-grid {
+    grid-template-columns : repeat(2, 1fr);
+  }
+}
+
+/* TABLET — three per row */
+@media (min-width: 768px) {
+  .categories-grid {
+    grid-template-columns : repeat(3, 1fr);
+  }
+}
+
+/* DESKTOP — all five in one row */
+@media (min-width: 1024px) {
+  .categories-grid {
+    grid-template-columns : repeat(5, 1fr);
+  }
+  .category-card img {
+    height : 180px; /* Taller images on desktop                                       */
+  }
+}

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Haven Bookstore — Home</title>
+  <link rel="stylesheet" href="css/general.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <!--
+  ═══════════════════════════════════════════════════════════
+  DESIGN SYSTEM — Book Haven Bookstore
+  ═══════════════════════════════════════════════════════════
+  COLOR PALETTE 1 (selected):
+    #2E4057  Inkwell Blue      — primary / header background
+    #EE583F  Intensity Indigo  — accent buttons / highlights
+    #F7B3CC  Dusty Rose        — soft backgrounds / badges
+    #C7B65E  Aged Gold         — borders / secondary accents
+    #FFF7EE  Parchment White   — page background
+
+  FONT COLOR 2 (selected):
+    #131C26  Bookish Black     — all body text
+
+  TYPOGRAPHY OPTION 3 (selected):
+    Display     : 'Courier New', monospace  Bold   40px
+    Title Large : Georgia, serif            Bold   30px
+    Title       : Arial, sans-serif         Bold   25px
+    Subtitle    : Arial, sans-serif         Bold   15px
+    Body Large  : 'Comic Sans MS', cursive  Normal 20px
+    Body Strong : Arial, sans-serif         Bold   16px
+    Body        : Arial, sans-serif         Normal 16px
+    Captions    : Calibri, sans-serif       Normal 11px
+
+  LOGO: Inkwell Blue variant
+  ═══════════════════════════════════════════════════════════
+  -->
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER
+       Includes: client logo · webpage title · navigation bar
+       ════════════════════════════════════════════════════════ -->
+  <header id="site-header">
+    <div class="header-inner">
+
+      <div class="header-logo">
+        <a href="index.html">
+          <img
+            src="media/logo.png"
+            alt="Book Haven Bookstore — open book with flower illustration in Inkwell Blue"
+            width="80"
+            height="80"
+          />
+        </a>
+      </div>
+
+      <div class="header-title">
+        <h1>Book Haven Bookstore</h1>
+        <p class="header-tagline">Where every page opens a new world</p>
+      </div>
+
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- /HEADER -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN
+       ════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SECTION 1 — HERO / CLIENT HIGHLIGHTS
+         Requirement: client highlights
+         ───────────────────────────────────────────────────── -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+
+        <div class="hero-text">
+          <h2 id="hero-heading">A Local Treasure for Book Lovers</h2>
+          <p class="hero-description">
+            Book Haven Bookstore is your neighbourhood destination for
+            books, magazines, journals, and office supplies. We are
+            committed to fostering literary exploration and a love for
+            reading in our community.
+          </p>
+          <ul class="highlights-list">
+            <li>Hundreds of hand-picked titles across every genre</li>
+            <li>Latest magazines, journals &amp; office essentials</li>
+            <li>Expert staff ready to help you find your next great read</li>
+            <li>Community events, book clubs &amp; author talks</li>
+            <li>Easy online ordering with local pickup or delivery</li>
+          </ul>
+          <div class="hero-buttons">
+            <a href="gallery.html" class="btn btn-primary">Browse Our Collection</a>
+            <a href="about.html"   class="btn btn-outline">Learn More</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="media/hero-bookstore.jpg"
+            alt="Rows of colourful books filling the shelves at Book Haven Bookstore"
+          />
+        </div>
+
+      </div>
+    </section>
+    <!-- /HERO -->
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SECTION 2 — SHOPPING PROMOS
+         Requirement: shopping promos
+         ───────────────────────────────────────────────────── -->
+    <section id="promos" aria-labelledby="promos-heading">
+
+      <h2 id="promos-heading">Current Promotions</h2>
+      <p class="section-subtitle">Limited-time offers — don't miss out!</p>
+
+      <ul class="promo-grid">
+
+        <li class="promo-card">
+          <span class="promo-badge">Limited Time</span>
+          <h3>Buy 2, Get 1 Free</h3>
+          <p>
+            Mix and match any three books from our Fiction &amp; Fantasy
+            shelves and pay for only two. Valid through end of month.
+          </p>
+          <a href="gallery.html" class="btn btn-primary">Shop Books</a>
+        </li>
+
+        <li class="promo-card">
+          <span class="promo-badge">This Week Only</span>
+          <h3>20% Off All Magazines</h3>
+          <p>
+            All magazines in store are 20% off this week.
+            No coupon needed — discount applied at checkout.
+          </p>
+          <a href="gallery.html" class="btn btn-primary">Shop Magazines</a>
+        </li>
+
+        <li class="promo-card">
+          <span class="promo-badge">While Supplies Last</span>
+          <h3>Free Tote Bag on $50+ Orders</h3>
+          <p>
+            Spend $50 or more in a single order and receive a free
+            Book Haven canvas tote bag — a $19.99 value.
+          </p>
+          <a href="gallery.html" class="btn btn-primary">Shop Now</a>
+        </li>
+
+      </ul>
+
+    </section>
+    <!-- /PROMOS -->
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SECTION 3 — PRODUCT / ITEM IMAGES
+         Requirement: product/item images
+         ───────────────────────────────────────────────────── -->
+    <section id="featured-products" aria-labelledby="featured-heading">
+
+      <div class="section-header-row">
+        <h2 id="featured-heading">New Arrivals</h2>
+        <a href="gallery.html" class="link-see-all">View full collection &rarr;</a>
+      </div>
+
+      <ul class="product-preview-grid">
+
+        <li class="product-preview-card">
+          <div class="product-image-wrap">
+            <img
+              src="media/orange_up.png"
+              alt="orange book cover standing upright"
+            />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">Book</span>
+            <h3>Brie Mine 4Ever</h3>
+            <p>A book for cheese lovers</p>
+            <p class="product-price">$14.99</p>
+            <a href="gallery.html" class="btn btn-accent">View in Gallery</a>
+          </div>
+        </li>
+
+        <li class="product-preview-card">
+          <div class="product-image-wrap">
+            <img
+              src="media/blue_up.png"
+              alt="blue book cover standing upright"
+            />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">Book</span>
+            <h3>Glory Riders</h3>
+            <p>A book about bikers</p>
+            <p class="product-price">$16.99</p>
+            <a href="gallery.html" class="btn btn-accent">View in Gallery</a>
+          </div>
+        </li>
+
+        <li class="product-preview-card">
+          <div class="product-image-wrap">
+            <img
+              src="media/brown_down.png"
+              alt="Ball — stacked copies of a pickleball magazine"
+            />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">Magazine</span>
+            <h3>Ball</h3>
+            <p>A magazine about pickleball</p>
+            <p class="product-price">$6.99</p>
+            <a href="gallery.html" class="btn btn-accent">View in Gallery</a>
+          </div>
+        </li>
+
+        <li class="product-preview-card">
+          <div class="product-image-wrap">
+            <img
+              src="media/bag.png"
+              alt="Canvas tote bag printed with: ALL I DO IS READ READ READ"
+            />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">Merchandise</span>
+            <h3>All I Do Is Read Tote</h3>
+            <p>Canvas tote bag — bold black lettering</p>
+            <p class="product-price">$19.99</p>
+            <a href="gallery.html" class="btn btn-accent">View in Gallery</a>
+          </div>
+        </li>
+
+      </ul>
+
+    </section>
+    <!-- /FEATURED PRODUCTS -->
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SECTION 4 — SHOPPING PERKS
+         Requirement: shopping perks
+         ───────────────────────────────────────────────────── -->
+    <section id="shopping-perks" aria-labelledby="perks-heading">
+
+      <h2 id="perks-heading">Why Shop at Book Haven?</h2>
+
+      <ul class="perks-grid">
+
+        <li class="perk-item">
+          <img src="media/delivery.png" alt="" role="presentation" />
+          <h3>Free Local Delivery</h3>
+          <p>Free delivery on all orders over $30 within our local area.</p>
+        </li>
+
+        <li class="perk-item">
+          <img src="media/return.png" alt="" role="presentation" />
+          <h3>30-Day Easy Returns</h3>
+          <p>
+            Return any item within 30 days for a full refund or exchange
+            — no questions asked.
+          </p>
+        </li>
+
+        <li class="perk-item">
+          <img src="media/recommendation.png" alt="" role="presentation" />
+          <h3>Expert Recommendations</h3>
+          <p>
+            Our team hand-picks staff favourites every week to help you
+            discover your next great read.
+          </p>
+        </li>
+
+        <li class="perk-item">
+          <img src="media/secure.png" alt="" role="presentation" />
+          <h3>Secure Checkout</h3>
+          <p>
+            Shop with confidence — our checkout is fully encrypted and
+            your data is never shared.
+          </p>
+        </li>
+
+      </ul>
+
+    </section>
+    <!-- /SHOPPING PERKS -->
+
+
+    <!-- ─────────────────────────────────────────────────────
+         SECTION 5 — CATEGORIES OF PRODUCTS
+         Requirement: categories of products
+         ───────────────────────────────────────────────────── -->
+    <section id="categories" aria-labelledby="categories-heading">
+
+      <h2 id="categories-heading">Shop by Category</h2>
+      <p class="section-subtitle">
+        Find exactly what you are looking for — browse by category below.
+      </p>
+
+      <ul class="categories-grid">
+
+        <li class="category-card">
+          <img src="media/stack_of_books.png" alt="A stack of various books" />
+          <h3>Books</h3>
+          <p>Fiction, non-fiction, children's, academic &amp; more.</p>
+          <a href="gallery.html" class="btn btn-outline">Browse Books</a>
+        </li>
+
+        <li class="category-card">
+          <img src="media/assortment_of_magazines.png" alt="An assortment of magazines fanned out" />
+          <h3>Magazines</h3>
+          <p>Sports, travel, food, lifestyle &amp; current affairs.</p>
+          <a href="gallery.html" class="btn btn-outline">Browse Magazines</a>
+        </li>
+
+        <li class="category-card">
+          <img src="media/open_journal.png" alt="Open journal with a pen resting on top" />
+          <h3>Journals &amp; Notebooks</h3>
+          <p>For writers, students, planners &amp; dreamers.</p>
+          <a href="gallery.html" class="btn btn-outline">Browse Journals</a>
+        </li>
+
+        <li class="category-card">
+          <img src="media/office_supplies.png" alt="Assorted office supply items on a desk" />
+          <h3>Office Supplies</h3>
+          <p>Quality essentials for students &amp; professionals.</p>
+          <a href="gallery.html" class="btn btn-outline">Browse Supplies</a>
+        </li>
+
+        <li class="category-card">
+          <img src="media/stickers.png" alt="Book Haven branded tote bag and stickers" />
+          <h3>Merchandise</h3>
+          <p>Tote bags, stickers, notebooks &amp; branded gifts.</p>
+          <a href="gallery.html" class="btn btn-outline">Browse Merch</a>
+        </li>
+
+      </ul>
+
+    </section>
+    <!-- /CATEGORIES -->
+
+
+  </main>
+  <!-- /MAIN -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+       FOOTER
+       Includes: newsletter subscribe · social media links · nav links
+       ════════════════════════════════════════════════════════ -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <img
+          src="media/logo.png"
+          alt="Book Haven Bookstore logo"
+          width="60"
+          height="60"
+        />
+        <p class="footer-brand-name">Book Haven Bookstore</p>
+        <p class="footer-tagline">Where every page opens a new world</p>
+      </div>
+
+      <!-- Newsletter subscribe -->
+      <div class="footer-newsletter">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>New arrivals, promos &amp; events — straight to your inbox.</p>
+        <form id="newsletter-form" action="javascript:void(0)" method="post" aria-label="Newsletter subscription" onsubmit="return false">
+          <label for="footer-email">Your email address</label>
+          <input
+            type="email"
+            id="footer-email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            aria-required="true"
+          />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- Social media links -->
+      <nav class="footer-social" aria-label="Social media links">
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="https://www.facebook.com"  target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Facebook">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Instagram">Instagram</a></li>
+          <li><a href="https://www.twitter.com"   target="_blank" rel="noopener noreferrer" aria-label="Book Haven on X (Twitter)">X (Twitter)</a></li>
+          <li><a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Book Haven on Pinterest">Pinterest</a></li>
+        </ul>
+      </nav>
+
+      <!-- Footer navigation links -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="events.html">Events</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Book Haven Bookstore. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- /FOOTER -->
+
+
+
+  <!-- JS: general (newsletter subscribe alert) -->
+  <script src="js/general.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,477 @@
+/* ════════════════════════════════════════════════════════════
+   gallery.css — Book Haven Bookstore
+   PURPOSE : Styles exclusive to gallery.html.
+   SECTIONS : gallery header · view cart button ·
+              cart count badge · cart modal · backdrop ·
+              product table (3×3 grid)
+   Loads AFTER general.css — inherits all tokens and resets.
+   ════════════════════════════════════════════════════════════ */
+
+
+/* ── GALLERY PAGE HEADER ──────────────────────────────────────
+   Top section of the gallery — title on left, View Cart
+   button on the right.
+   ─────────────────────────────────────────────────────────── */
+
+#gallery-header {
+  background-color : var(--color-bg-section); /* Slightly darker parchment           */
+  border-bottom    : 3px solid var(--color-gold); /* Gold rule separates header from grid */
+}
+
+.gallery-header-inner {
+  display         : flex;
+  align-items     : flex-start;    /* Both blocks start at the top of the row         */
+  justify-content : space-between; /* Title left, View Cart button right              */
+  flex-wrap       : wrap;          /* Stack vertically on narrow screens              */
+  gap             : var(--space-md);
+}
+
+.gallery-title-block h2 {
+  margin-bottom : var(--space-sm); /* 8px gap between heading and subtitle paragraph  */
+}
+
+.gallery-title-block p {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  max-width   : 55ch; /* Keep instruction text comfortably narrow                    */
+  margin      : 0;
+}
+
+
+/* ── VIEW CART BUTTON ─────────────────────────────────────────
+   Sticky-feeling Aged Gold button in the top-right area.
+   Contains the item count badge alongside the label.
+   ─────────────────────────────────────────────────────────── */
+
+#view-cart-btn {
+  display          : flex;          /* Row: "View Cart" label + count badge           */
+  align-items      : center;
+  gap              : var(--space-sm); /* 8px between label and badge                  */
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  padding          : 10px var(--space-lg); /* 10px top/bottom, 24px left/right        */
+  background-color : var(--color-gold);    /* Aged Gold fill — stands out strongly     */
+  color            : var(--color-primary); /* Inkwell Blue text on gold               */
+  border           : 2px solid var(--color-gold);
+  border-radius    : var(--radius-md);
+  cursor           : pointer;
+  white-space      : nowrap;  /* Prevent label from wrapping to two lines             */
+  transition       : background-color var(--transition), transform var(--transition);
+  flex-shrink      : 0; /* Never shrink — keeps button at full size on narrow screens */
+}
+
+#view-cart-btn:hover,
+#view-cart-btn:focus {
+  background-color : #a89340; /* Darker gold on hover                                 */
+  transform        : translateY(-2px); /* Subtle lift effect                          */
+}
+
+/* ── CART COUNT BADGE ─────────────────────────────────────────
+   Small pill-shaped number showing how many items are in cart.
+   Updated live by cart.js every time an item is added.
+   ─────────────────────────────────────────────────────────── */
+
+#cart-count {
+  display         : inline-flex;
+  align-items     : center;
+  justify-content : center;
+  min-width       : 22px;    /* Minimum width so single-digit numbers look balanced   */
+  height          : 22px;
+  padding         : 0 6px;   /* Horizontal padding allows for 2+ digit numbers        */
+  background-color: var(--color-accent); /* Intensity Indigo — eye-catching on gold   */
+  color           : var(--color-text-light);
+  border-radius   : 20px;    /* Pill shape                                            */
+  font-size       : var(--fs-caption); /* 11px — compact inside the button            */
+  font-weight     : 700;
+  line-height     : 1; /* Prevent extra vertical space inside the badge               */
+}
+
+
+/* ── CART MODAL ───────────────────────────────────────────────
+   Floating dialog box that appears over the page showing
+   the current cart contents, total, and action buttons.
+   Opened and closed by cart.js.
+   ─────────────────────────────────────────────────────────── */
+
+#cart-modal {
+  position         : fixed;       /* Fixed to the viewport — stays in place on scroll  */
+  top              : 50%;         /* Start from the vertical centre                    */
+  left             : 50%;         /* Start from the horizontal centre                  */
+  transform        : translate(-50%, -50%); /* Pull back by 50% of own size to truly centre */
+  z-index          : 200;         /* Above backdrop (199) and all page content (100)   */
+  width            : 90%;         /* 90% of viewport width on mobile                  */
+  max-width        : 520px;       /* Cap at 520px on wider screens                    */
+  max-height       : 85vh;        /* Never taller than 85% of viewport height         */
+  overflow-y       : auto;        /* Scroll inside modal if cart list is long         */
+  background-color : var(--color-card-bg); /* White modal surface                    */
+  border           : 2px solid var(--color-gold);
+  border-radius    : var(--radius-lg);
+  box-shadow       : 0 16px 48px rgba(0,0,0,0.3); /* Deep shadow to lift modal off page */
+}
+
+/* ── CART MODAL BACKDROP ──────────────────────────────────────
+   Semi-transparent dark overlay behind the modal.
+   Clicking it closes the modal (wired in cart.js).
+   ─────────────────────────────────────────────────────────── */
+
+#cart-modal-backdrop {
+  position         : fixed;
+  inset            : 0;   /* Shorthand for top:0 right:0 bottom:0 left:0 — full cover */
+  background-color : rgba(0,0,0,0.5); /* 50% opaque black overlay                    */
+  z-index          : 199; /* Just below modal (200) — above all page content          */
+}
+
+.cart-modal-inner {
+  display        : flex;
+  flex-direction : column; /* Header → items list → footer, stacked vertically        */
+  height         : 100%;
+}
+
+/* ── MODAL HEADER BAR ─────────────────────────────────────────
+   Dark Inkwell Blue bar at top of modal with title and close X.
+   ─────────────────────────────────────────────────────────── */
+
+.cart-modal-header {
+  display          : flex;
+  align-items      : center;
+  justify-content  : space-between; /* Title left, close button right                 */
+  padding          : var(--space-md) var(--space-lg);
+  background-color : var(--color-primary); /* Inkwell Blue header bar                */
+  border-radius    : var(--radius-lg) var(--radius-lg) 0 0; /* Round only top corners */
+  position         : sticky; /* Stays visible while scrolling the item list          */
+  top              : 0;
+}
+
+.cart-modal-header h2 {
+  font-family : var(--font-body);
+  font-size   : var(--fs-title);
+  color       : var(--color-text-light); /* White title on dark header               */
+  margin      : 0;
+}
+
+/* ── CLOSE BUTTON (×) ─────────────────────────────────────────
+   Large × character as a transparent icon button.
+   ─────────────────────────────────────────────────────────── */
+
+#cart-modal-close {
+  background  : transparent; /* No background — just the × character                  */
+  border      : none;
+  color       : var(--color-text-light);
+  font-size   : 28px;        /* Large × for easy clicking/tapping                     */
+  line-height : 1;
+  cursor      : pointer;
+  padding     : 0 var(--space-xs);
+  transition  : color var(--transition);
+  font-family : var(--font-body);
+}
+
+#cart-modal-close:hover,
+#cart-modal-close:focus {
+  color : var(--color-gold); /* Gold × on hover                                       */
+}
+
+/* ── CART ITEMS LIST AREA ─────────────────────────────────────
+   Scrollable middle section where cart.js injects <ul> of items.
+   ─────────────────────────────────────────────────────────── */
+
+#cart-items-list {
+  padding  : var(--space-lg); /* Inner breathing room around item list                */
+  flex     : 1;               /* Grows to fill space between header and footer        */
+  overflow : auto;            /* Scroll if items overflow the space                   */
+}
+
+/* Empty cart message shown when no items are present */
+#cart-empty-msg {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body);
+  color       : var(--color-text);
+  text-align  : center;
+  padding     : var(--space-xl) 0; /* Generous vertical padding for visual balance   */
+  margin      : 0;
+}
+
+/* List of cart items injected by cart.js */
+#cart-items-list ul {
+  display        : flex;
+  flex-direction : column; /* Each item on its own row                                */
+  gap            : var(--space-sm); /* 8px between items                             */
+}
+
+#cart-items-list li {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body);
+  color         : var(--color-text);
+  padding       : var(--space-sm) var(--space-md); /* 8px top/bottom, 16px sides     */
+  background    : var(--color-bg-section); /* Parchment-tinted row background        */
+  border-radius : var(--radius-md);
+  border-left   : 4px solid var(--color-gold); /* Gold left accent bar per item      */
+}
+
+/* ── CART MODAL FOOTER ────────────────────────────────────────
+   Shows the running total and the two action buttons.
+   ─────────────────────────────────────────────────────────── */
+
+.cart-modal-footer {
+  padding          : var(--space-md) var(--space-lg);
+  border-top       : 1px solid var(--color-border); /* Gold line divides from items  */
+  background-color : var(--color-bg-section);
+  border-radius    : 0 0 var(--radius-lg) var(--radius-lg); /* Round only bottom corners */
+}
+
+.cart-total {
+  font-family   : var(--font-body);
+  font-size     : var(--fs-body-large); /* Larger total — stands out                 */
+  color         : var(--color-primary);
+  margin-bottom : var(--space-md);
+  max-width     : none; /* Override global p max-width constraint                    */
+}
+
+.cart-total strong {
+  color : var(--color-accent); /* Intensity Indigo dollar amount — eye-catching      */
+}
+
+.cart-modal-buttons {
+  display   : flex;
+  gap       : var(--space-md); /* 16px between the two buttons                      */
+  flex-wrap : wrap;            /* Stack on very narrow modal                         */
+}
+
+/* ── CLEAR CART BUTTON ────────────────────────────────────────
+   Outline style — destructive action but secondary priority.
+   ─────────────────────────────────────────────────────────── */
+
+#clear-cart-btn {
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  padding          : 10px var(--space-lg);
+  background-color : transparent;          /* No fill — outline only                  */
+  color            : var(--color-accent);  /* Intensity Indigo text and border        */
+  border           : 2px solid var(--color-accent);
+  border-radius    : var(--radius-md);
+  cursor           : pointer;
+  flex             : 1; /* Both buttons share equal width in the button row          */
+  transition       : background-color var(--transition), color var(--transition);
+}
+
+#clear-cart-btn:hover,
+#clear-cart-btn:focus {
+  background-color : var(--color-accent); /* Fill in on hover — inverts the outline   */
+  color            : var(--color-text-light);
+}
+
+/* ── PROCESS ORDER BUTTON ─────────────────────────────────────
+   Solid Inkwell Blue — primary action, visually dominant.
+   ─────────────────────────────────────────────────────────── */
+
+#process-order-btn {
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  padding          : 10px var(--space-lg);
+  background-color : var(--color-primary);
+  color            : var(--color-text-light);
+  border           : 2px solid var(--color-primary);
+  border-radius    : var(--radius-md);
+  cursor           : pointer;
+  flex             : 1; /* Equal width alongside Clear Cart                          */
+  transition       : background-color var(--transition);
+}
+
+#process-order-btn:hover,
+#process-order-btn:focus {
+  background-color : #1e2e40; /* Darker Inkwell on hover                              */
+}
+
+/* MOBILE NARROW — stack modal buttons vertically below 480px */
+@media (max-width: 480px) {
+  .cart-modal-buttons {
+    flex-direction : column; /* Clear Cart above Process Order on very small screens  */
+  }
+}
+
+
+/* ── GALLERY GRID SECTION ─────────────────────────────────────
+   Wrapper for the 3×3 product table.
+   ─────────────────────────────────────────────────────────── */
+
+#gallery-grid-section {
+  background-color : var(--color-bg);
+  overflow-x       : auto; /* Allow horizontal scrolling on screens narrower than table */
+}
+
+
+/* ── GALLERY TABLE (3 × 3) ────────────────────────────────────
+   HTML <table> used to display 9 products in 3 rows × 3 cols.
+   border-collapse:separate is required to allow border-spacing.
+   ─────────────────────────────────────────────────────────── */
+
+#gallery-table {
+  width           : 100%;
+  border-collapse : separate;          /* Must be separate (not collapse) to use border-spacing */
+  border-spacing  : var(--space-md);   /* 16px gap between all cells — acts like grid gap */
+  min-width       : 320px;             /* Prevent table from collapsing below 320px      */
+}
+
+/* Accessible caption shown above the table */
+#gallery-table caption {
+  font-family    : var(--font-caption);
+  font-size      : var(--fs-caption);
+  color          : var(--color-text);
+  opacity        : 0.7;
+  caption-side   : top;      /* Renders caption above the table                        */
+  text-align     : left;
+  padding-bottom : var(--space-sm);
+}
+
+/* Column header cells — "Books", "Magazines", "Merchandise" */
+#gallery-table thead th {
+  font-family      : var(--font-body);
+  font-size        : var(--fs-body-strong);
+  font-weight      : 700;
+  color            : var(--color-text-light); /* White text on dark header             */
+  background-color : var(--color-primary);    /* Inkwell Blue header cells             */
+  padding          : var(--space-sm) var(--space-md);
+  border-radius    : var(--radius-md);  /* Rounded column headers                      */
+  text-align       : center;
+  letter-spacing   : 0.04em;            /* Slightly spaced characters for label feel   */
+  text-transform   : uppercase;
+}
+
+
+/* ── GALLERY CELL ─────────────────────────────────────────────
+   Each <td> in the table body holds one .gallery-item card.
+   ─────────────────────────────────────────────────────────── */
+
+.gallery-cell {
+  vertical-align : top;  /* Align card content to top of cell regardless of row height */
+  padding        : 0;    /* Remove default cell padding — card handles its own spacing  */
+}
+
+/* The product card inside each cell */
+.gallery-item {
+  background-color : var(--color-card-bg);
+  border           : 1px solid var(--color-border);
+  border-radius    : var(--radius-lg);
+  overflow         : hidden;   /* Clips image zoom effect to card corners               */
+  height           : 100%;     /* Stretch to match tallest card in the row             */
+  display          : flex;
+  flex-direction   : column;   /* Image top → info block bottom                        */
+  box-shadow       : 0 2px 8px var(--color-shadow);
+  transition       : transform var(--transition), box-shadow var(--transition);
+}
+
+.gallery-item:hover {
+  transform  : translateY(-4px);             /* Lift card upward on hover              */
+  box-shadow : 0 8px 24px var(--color-shadow);
+}
+
+/* Fixed-height image container inside each card */
+.gallery-item-image {
+  width      : 100%;
+  height     : 180px;          /* Uniform image height across all cards               */
+  overflow   : hidden;         /* Clip image when it zooms on hover                   */
+  background : var(--color-bg-section); /* Fallback colour if image fails to load     */
+}
+
+.gallery-item-image img {
+  width      : 100%;
+  height     : 100%;
+  object-fit : cover;          /* Crop to fill — never distort product images          */
+  transition : transform 0.4s ease; /* Slower zoom than standard — more elegant       */
+}
+
+/* Zoom the product image when its parent card is hovered */
+.gallery-item:hover .gallery-item-image img {
+  transform : scale(1.05); /* 5% zoom — subtle                                        */
+}
+
+/* Text and button section below the image */
+.gallery-item-info {
+  padding        : var(--space-md);
+  display        : flex;
+  flex-direction : column;
+  flex           : 1;          /* Grows to fill remaining card height                  */
+  gap            : var(--space-xs); /* 4px between title, description, price, button  */
+}
+
+.gallery-item-title {
+  font-family : var(--font-body);
+  font-size   : var(--fs-subtitle); /* 15px — compact card title                     */
+  font-weight : 700;
+  color       : var(--color-primary);
+  margin      : 0;
+}
+
+.gallery-item-description {
+  font-family : var(--font-caption);
+  font-size   : var(--fs-caption); /* 11px — compact description text                */
+  color       : var(--color-text);
+  line-height : 1.5;
+  flex        : 1; /* Description expands to push price and button to card bottom     */
+  margin      : 0;
+}
+
+.gallery-item-price {
+  font-family : var(--font-body);
+  font-size   : var(--fs-body-strong); /* 16px bold price                            */
+  font-weight : 700;
+  color       : var(--color-accent);   /* Intensity Indigo — draws eye to the price  */
+  margin      : 0;
+}
+
+
+/* ── RESPONSIVE TABLE BEHAVIOUR ──────────────────────────────
+   On mobile the HTML table is overridden to display as stacked
+   blocks — one product below the other in a single column.
+   ─────────────────────────────────────────────────────────── */
+
+/* MOBILE — below 600px: convert table to block layout */
+@media (max-width: 599px) {
+  /* Override table, tbody, tr, td to display as block elements */
+  #gallery-table,
+  #gallery-table tbody,
+  #gallery-table tr,
+  #gallery-table td {
+    display : block; /* Remove table formatting — items now stack vertically          */
+    width   : 100%;  /* Each block takes full width                                  */
+  }
+
+  #gallery-table thead {
+    display : none; /* Hide column headers — irrelevant in single-column layout      */
+  }
+
+  #gallery-table tr {
+    margin-bottom : var(--space-lg); /* 24px gap between former rows                 */
+  }
+
+  .gallery-cell {
+    margin-bottom : var(--space-md); /* 16px gap between each product card           */
+  }
+
+  .gallery-item-image {
+    height : 200px; /* Taller images on mobile single-column view                    */
+  }
+}
+
+/* TABLET (600px–1023px) — table layout stays but cells are compact */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .gallery-item-image {
+    height : 160px; /* Slightly shorter images to conserve vertical space            */
+  }
+  .gallery-item-info {
+    padding : var(--space-sm) var(--space-md); /* Tighter padding on tablet         */
+  }
+}
+
+/* DESKTOP — restore full image height and increase cell spacing */
+@media (min-width: 1024px) {
+  .gallery-item-image {
+    height : 200px; /* Full image height on desktop                                  */
+  }
+  #gallery-table {
+    border-spacing : var(--space-lg); /* Increase to 24px gap between cells on desktop */
+  }
+}
